@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLACKICE // SI AGENTIC SECURITY FABRIC</title>
+<meta name="description" content="BLACKICE is an SI Agentic Security Fabric: a mesh of signed, least-privilege agents that secures payments made by and between SI agents. Private synthetic prototype in development.">
+<style>
+  :root { color-scheme: dark; --cy: #00e5ff; --mg: #ff2d78; --bg: #05070c; --dim: #6f7d94; }
+  * { margin: 0; box-sizing: border-box; }
+  html, body { background: var(--bg); }
+  body {
+    font-family: "SF Mono", ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+    color: #c9d6e8; line-height: 1.65; overflow-x: hidden;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      linear-gradient(rgba(0,229,255,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,.05) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse 90% 70% at 50% 20%, #000 30%, transparent 75%);
+  }
+  body::after {
+    content: ""; position: fixed; inset: 0; z-index: 3; pointer-events: none;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 1px, transparent 1px 3px);
+    mix-blend-mode: multiply;
+  }
+  main { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; padding: 72px 24px 90px; }
+  .sys { color: var(--dim); font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; }
+  .sys .ok { color: #37e08b; }
+  h1 {
+    margin: 14px 0 4px; font-size: clamp(2.6rem, 9vw, 4.6rem); font-weight: 700;
+    letter-spacing: .12em; color: #eaf6ff;
+    text-shadow: 0 0 18px rgba(0,229,255,.55), 0 0 60px rgba(0,229,255,.25);
+  }
+  h1 .g { color: var(--cy); text-shadow: 2px 0 0 var(--mg), -2px 0 0 var(--cy), 0 0 26px rgba(0,229,255,.8); }
+  .tag { color: var(--mg); font-size: .85rem; letter-spacing: .28em; text-transform: uppercase; text-shadow: 0 0 12px rgba(255,45,120,.6); }
+  .rule { height: 1px; margin: 34px 0; background: linear-gradient(90deg, var(--cy), transparent 70%); box-shadow: 0 0 8px rgba(0,229,255,.5); }
+  .badge {
+    display: inline-block; border: 1px solid rgba(55,224,139,.5); color: #37e08b;
+    padding: 6px 16px; font-size: .72rem; letter-spacing: .18em; text-transform: uppercase;
+    background: rgba(55,224,139,.06); box-shadow: 0 0 14px rgba(55,224,139,.15) inset;
+  }
+  .panel {
+    border: 1px solid #16233a; background: rgba(8,13,22,.78); padding: 22px 24px; margin: 26px 0;
+    box-shadow: 0 0 0 1px rgba(0,229,255,.06), 0 18px 50px rgba(0,0,0,.55);
+    clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+  }
+  h2 { color: var(--cy); font-size: .8rem; letter-spacing: .3em; text-transform: uppercase; margin-bottom: 12px; }
+  h2::before { content: "> "; color: var(--mg); }
+  p, li { color: #a9b8cd; font-size: .94rem; }
+  ul { list-style: none; padding: 0; }
+  li { padding: 6px 0 6px 22px; position: relative; }
+  li::before { content: "//"; position: absolute; left: 0; color: var(--mg); }
+  .warn { color: #ffcf5c; }
+  .num { color: var(--cy); }
+  .fine { color: var(--dim); font-size: .78rem; margin-top: 10px; }
+  footer { margin-top: 52px; padding-top: 20px; border-top: 1px solid #14203a; color: var(--dim); font-size: .8rem; letter-spacing: .08em; }
+  a { color: var(--cy); text-decoration: none; border-bottom: 1px solid rgba(0,229,255,.4); }
+  .cursor { display: inline-block; width: .6em; height: 1.1em; background: var(--cy); vertical-align: -0.15em; box-shadow: 0 0 10px var(--cy); animation: bl 1.1s steps(1) infinite; }
+  @keyframes bl { 50% { opacity: 0; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="sys">NODE: DXB-01 &middot; UPLINK <span class="ok">SECURE</span> &middot; ENGINE v0.2 / APP v0.4 &middot; SHADOW MODE</div>
+  <h1>BLACK<span class="g">ICE</span></h1>
+  <div class="tag">SI Agentic Security Fabric</div>
+  <div class="rule"></div>
+  <span class="badge">&#9654; Private synthetic prototype &middot; shadow mode &middot; in development</span>
+
+  <div class="panel">
+    <h2>What it is</h2>
+    <p>BLACKICE is a security fabric for a world where SI agents initiate, approve and receive payments. Not one filter in front of one model: eight separate agents, each with a single job and the minimum privileges for it, on a signed message bus. Every payment is examined from four independent angles - who is acting, who is being paid, whether it matches behavior, whether policy allows it - the evidence is fused into one risk score, and a deterministic decision agent issues the verdict. Nothing is allowed on the strength of one agent, and silence or failure always resolves to HOLD.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Why it exists</h2>
+    <p>Payments were a human workflow wrapped in controls built for humans. SI agents act at machine speed and volume, act on text they read, hold delegated authority, and talk to other agents. One agent is one point of failure - so the safety property cannot live inside the acting agent. BLACKICE answers with architecture, not a better prompt: separation of duties, least privilege, signed messages, fail-closed defaults and a tamper-evident record.</p>
+  </div>
+
+  <div class="panel">
+    <h2>How it works</h2>
+    <ul>
+      <li>Deterministic scoring: every event gets one fused risk score with readable reason codes.</li>
+      <li>Tamper-evident audit: every decision becomes a row in a SHA-256 hash chain, each row committing to the previous; verification walks the chain and finds the first altered row.</li>
+      <li>Approval gates: consequential actions wait for the owner; every verdict is stored with the policy version that produced it, so any decision can be reproduced.</li>
+      <li>Adversarial self-tests: the fabric attacks itself inside the engine, at boot.</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h2>Measured on its own synthetic stream</h2>
+    <p><span class="num">914</span> events scored &middot; <span class="num">94.5%</span> recall &middot; <span class="num">82.4%</span> precision &middot; <span class="num">4.8%</span> false-positive rate &middot; <span class="num">~2.5 ms</span> mean decision latency (machine-dependent) &middot; <span class="num">6/6</span> adversarial self-tests &middot; audit chain verified over all <span class="num">914</span> entries</p>
+    <p class="fine">Self-measured by the engine on its own seeded synthetic test stream (800 test events on a 120-day labelled history). These numbers show the mechanism works; they are not a forecast of real-world detection.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Status</h2>
+    <p>A working, tested shadow-mode system on synthetic data - designed to be pointed at a real payment source in shadow mode; <span class="warn">not yet an enforcement control on live funds</span>. It has <span class="warn">no users, no revenue, and no external funding</span>. Nothing on this page is a claim of production deployment or customer traction.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Founder</h2>
+    <p>Frank Atugonza &middot; Dubai, United Arab Emirates<span class="cursor"></span></p>
+  </div>
+
+  <footer>
+    CONTACT // <a href="mailto:atfrank105@gmail.com">atfrank105@gmail.com</a> &nbsp;&middot;&nbsp; &copy; 2026 BLACKICE &middot; SI Agentic Security Fabric (prototype)
+  </footer>
+</main>
+</body>
+</html>
